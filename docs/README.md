@@ -17,6 +17,8 @@ Where to find what. Start with [Plan and status](PLAN_STATUS.md) for the current
 
 | Document | What it covers |
 |---|---|
+| [Architecture overview](ARCHITECTURE.md) | A one-page map of the code: layers, the main ideas and where to read next. |
+| [Development guide](DEVELOPMENT.md) | Toolchain, everyday commands, Android builds, signing lanes, screenshots, smoke tools and cutting a release. |
 | [CI](CI.md) | Pipelines, runners, release flags and how preview APKs and releases are published. |
 | [Android signing](ANDROID_SIGNING.md) | The local development signer and the CI signing lanes. |
 | [Android release inventory](ANDROID_RELEASE_INVENTORY.json) | Machine-readable record of release artifacts. |
@@ -24,7 +26,7 @@ Where to find what. Start with [Plan and status](PLAN_STATUS.md) for the current
 | [MR6c runbook](MR6C_RUNBOOK.md) | Host tooling for background AI runs (off in released builds). |
 | [Plans](plans/) | Detailed working designs (AI writes, cache and offline, MR6b/MR6c/MR7 breakdowns and decisions), mostly in Traditional Chinese. |
 
-Contributors should also read [`CLAUDE.md`](../CLAUDE.md) (architecture, persistence, conventions) and [`AGENTS.md`](../AGENTS.md) (the binding development contract).
+Contributors start with [`CONTRIBUTING.md`](../CONTRIBUTING.md), then read [`CLAUDE.md`](../CLAUDE.md) (architecture, persistence, conventions) and [`AGENTS.md`](../AGENTS.md) (the binding development contract). [`DEAD_ENDS.md`](../DEAD_ENDS.md) lists approaches that were tried and did not work, so nobody repeats them. `python3 tool/check_docs.py` checks the links and anchors in every Markdown file, and that each page in this folder is listed here.
 
 ## Verification evidence
 
@@ -52,6 +54,7 @@ Synthetic tests, live API checks, emulator runs and physical-device runs are rec
 | Document | Notes |
 |---|---|
 | [v0.2 continuation (2026-09-20)](CONTINUATION_2026-09-20.md) | Handoff record from the v0.2 period; superseded by the ledgers above. |
+| [v0.4 milestone plan](history/V0_4_MILESTONE_PLAN.md) | The v0.4 plan and its working rules, formerly `PROJECT.md` at the repository root; superseded by [Plan and status](PLAN_STATUS.md). |
 
 ## Media
 
