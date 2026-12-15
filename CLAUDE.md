@@ -25,6 +25,7 @@ Python-side checks (also run in CI):
 python3 -m unittest discover -s ci/tests -p '*_test.py' -v
 python3 -m unittest discover -s tool/tests -p 'test_*.py' -v   # bootstrap, signing, icon and l10n checks
 python3 tool/l10n.py              # regenerate lib/l10n/strings*.g.dart after editing lib/l10n/arb
+python3 tool/check_docs.py        # Markdown links and anchors, the docs index, facts the READMEs repeat (also run by tool/tests)
 python3 -m compileall -q ci tool
 ```
 
