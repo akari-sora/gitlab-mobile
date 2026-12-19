@@ -24,8 +24,8 @@ const _publicProjectPath = 'aa22396584/gitlab-mobile';
 const _publicPipelineId = 2906089178;
 const _publicSnippetProjectId = 278964;
 const _publicSnippetProjectPath = 'gitlab-org/gitlab';
-const _publicSnippetId = 6030720;
-const _publicSnippetPaths = ['README.md', 'verify-mattermost-docker.sh'];
+const _publicSnippetId = 6055329;
+const _publicSnippetPaths = ['zoekt-lane-explain-raw.txt', 'zoekt-lane-query-plans.md'];
 const _projectSnippetsQuery = r'''
 query MobileProjectSnippets($projectId: ProjectID!, $first: Int!, $after: String) {
   snippets(projectId: $projectId, first: $first, after: $after) {
@@ -58,7 +58,7 @@ query MobileSnippetBlob($ids: [SnippetID!], $paths: [String!]) {
   }
 }
 ''';
-const _publicWorkItemIid = 631894;
+const _publicWorkItemIid = 500000;
 const _publicGroupWorkItemIid = 23883;
 const _publicGroupParentWorkItemIid = 18225;
 const _publicGroupWorkItemPath = 'gitlab-org';
@@ -430,14 +430,20 @@ author { id name username }
 
 final _publicWorkItemActivityWriteAccessQuery =
     '''
-query MobileWorkItemActivityWriteAccess(\$id: WorkItemID!) {
+query MobileWorkItemActivityWriteAccess(
+  \$id: WorkItemID!
+  
+) {
   currentUser { id }
   workItem(id: \$id) {
     $_publicWorkItemActivityIdentityFields
     userPermissions { createNote }
     widgets {
       type
-      ... on WorkItemWidgetNotes { discussionLocked }
+      ... on WorkItemWidgetNotes {
+        discussionLocked
+        
+      }
     }
   }
 }
@@ -1022,7 +1028,7 @@ Future<void> main() async {
         'projects',
         '278964',
         'snippets',
-        '6030720',
+        '$_publicSnippetId',
       ]);
       require(response['files'] is List<dynamic>);
       final snippets = <ProjectSnippet>[ProjectSnippet.fromJson(response)];
@@ -1401,7 +1407,7 @@ Future<void> main() async {
           project.id,
           sha,
           'README.md',
-        )).contains('GitLab Mobile'),
+        )).contains('Mergeline'),
       );
     });
     await check('public.metadata.branches_tags_releases', () async {
